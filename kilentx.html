@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K1lentx · биография</title>
+  <!-- фавиконка в стиле K1lentx -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='%23aa80ff'%3E%3Cpath d='M50 15 L70 40 L50 70 L30 40 Z' /%3E%3C/svg%3E" type="image/svg+xml" />
+  <!-- шрифты -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,500;14..32,700;14..32,900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #030102;
+      background-image: radial-gradient(circle at 30% 40%, #1c1326 0%, #000000 90%);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #f0eaff;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* анимированные частицы */
+    .particle {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      background: rgba(170, 128, 255, 0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      box-shadow: 0 0 15px #ba8cff, 0 0 30px #7f4fff;
+      animation: float 20s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) translateX(0px) scale(1); opacity: 0.3; }
+      25% { transform: translateY(-120px) translateX(40px) scale(1.6); opacity: 0.8; }
+      50% { transform: translateY(-200px) translateX(-30px) scale(1); opacity: 0.5; }
+      75% { transform: translateY(-80px) translateX(70px) scale(1.3); opacity: 0.7; }
+    }
+
+    /* главная карточка */
+    .bio-card {
+      position: relative;
+      z-index: 10;
+      max-width: 800px;
+      width: 100%;
+      background: rgba(10, 6, 15, 0.7);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(170, 128, 255, 0.15);
+      border-radius: 56px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 50px 100px -30px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(170, 128, 255, 0.2) inset, 0 0 60px rgba(106, 13, 173, 0.3);
+      animation: cardAppear 1.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    @keyframes cardAppear {
+      0% { opacity: 0; transform: scale(0.96) translateY(30px); filter: blur(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .avatar-pulse {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6b3aff, #dda0ff);
+      padding: 3px;
+      animation: pulseGlow 3s infinite alternate ease-in-out;
+      box-shadow: 0 0 40px #9147ff;
+    }
+
+    .avatar-pulse img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #1f182a;
+      display: block;
+      border: 3px solid #07040a;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 20px #aa80ff; transform: scale(1); }
+      100% { box-shadow: 0 0 70px #c88eff, 0 0 120px #6b3aff; transform: scale(1.02); }
+    }
+
+    .name-badge h1 {
+      font-size: 4rem;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      background: linear-gradient(to right, #ffffff, #dbbdff, #b388ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.1;
+      text-shadow: 0 0 30px #8a5eff;
+      animation: textShimmer 4s infinite alternate;
+    }
+
+    @keyframes textShimmer {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    .badge-list {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .badge {
+      background: rgba(170, 128, 255, 0.12);
+      border: 1px solid rgba(170, 128, 255, 0.35);
+      border-radius: 60px;
+      padding: 0.4rem 1.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: #d6c2ff;
+      backdrop-filter: blur(5px);
+      transition: 0.3s;
+    }
+    .badge:hover {
+      border-color: #b27aff;
+      background: rgba(170, 128, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    /* статистика — обновлённые значения */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 48px;
+      padding: 1.6rem 1.2rem;
+      margin: 40px 0 32px 0;
+      border: 1px solid rgba(170, 128, 255, 0.1);
+      backdrop-filter: blur(6px);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: white;
+      text-shadow: 0 0 25px #ba8cff;
+      animation: countPop 0.8s ease-out;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #a58ac0;
+    }
+
+    .bio-text {
+      margin: 40px 0 30px 0;
+      font-size: 1.15rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: #e3d9f5;
+      border-left: 4px solid #aa80ff;
+      padding-left: 28px;
+      opacity: 0;
+      animation: slideText 0.9s forwards 0.4s;
+    }
+
+    @keyframes slideText {
+      0% { opacity: 0; transform: translateX(-20px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    /* кнопка YouTube */
+    .youtube-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      background: #0d0a12;
+      border: 2px solid rgba(186, 128, 255, 0.5);
+      border-radius: 120px;
+      padding: 1.2rem 2.8rem;
+      width: 100%;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: 0.3s;
+      margin: 15px 0 10px 0;
+      backdrop-filter: blur(20px);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px -8px #a070ff;
+      animation: btnGlow 3s infinite alternate;
+    }
+
+    .youtube-btn svg {
+      width: 32px;
+      height: 32px;
+      fill: #ff4d4d;
+      transition: 0.3s;
+      filter: drop-shadow(0 0 12px #ff4d4d);
+    }
+
+    @keyframes btnGlow {
+      0% { box-shadow: 0 4px 25px #7a44ff, 0 0 0 1px rgba(255, 255, 255, 0.2); }
+      100% { box-shadow: 0 4px 50px #c042ff, 0 0 0 3px rgba(170, 128, 255, 0.6); }
+    }
+
+    .youtube-btn:hover {
+      background: #1d112a;
+      border-color: #ff4d4d;
+      transform: scale(1.02) translateY(-4px);
+      box-shadow: 0 25px 40px -10px #b300ff;
+    }
+
+    .youtube-btn:hover svg {
+      fill: #ff9999;
+      transform: rotate(-5deg) scale(1.15);
+    }
+
+    /* блок свежего сниппета — КИТАМИН */
+    .latest {
+      margin-top: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px dashed rgba(170, 128, 255, 0.4);
+      padding-top: 28px;
+      font-size: 1rem;
+    }
+    .latest span {
+      color: #b19dd8;
+      font-weight: 500;
+    }
+    .latest .snippet-name {
+      background: rgba(186, 128, 255, 0.2);
+      padding: 4px 16px;
+      border-radius: 60px;
+      border: 1px solid #aa80ff;
+      color: white;
+      margin-left: 8px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      animation: neonPulse 2s infinite alternate;
+    }
+    @keyframes neonPulse {
+      from { text-shadow: 0 0 5px #f0f; box-shadow: 0 0 5px #aa80ff; }
+      to { text-shadow: 0 0 15px #ffb3ff; box-shadow: 0 0 20px #d580ff; }
+    }
+    .latest a {
+      color: white;
+      text-decoration: none;
+      border-bottom: 2px solid #aa80ff;
+      padding-bottom: 4px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+    .latest a:hover {
+      border-bottom-color: #ff66b2;
+      color: #ffd966;
+    }
+
+    .glow-orbit {
+      position: absolute;
+      width: 140%;
+      height: 140%;
+      background: radial-gradient(circle at center, rgba(159, 0, 255, 0.15) 0%, transparent 70%);
+      z-index: -1;
+      filter: blur(60px);
+      animation: orbitRotate 16s infinite linear;
+    }
+
+    @keyframes orbitRotate {
+      0% { transform: rotate(0deg) scale(1); opacity: 0.5; }
+      50% { transform: rotate(180deg) scale(1.2); opacity: 0.8; }
+      100% { transform: rotate(360deg) scale(1); opacity: 0.5; }
+    }
+
+    @media (max-width: 600px) {
+      .bio-card { padding: 2rem 1.5rem; }
+      .profile-row { flex-direction: column; align-items: flex-start; }
+      .name-badge h1 { font-size: 3rem; }
+      .stats-grid { gap: 0.5rem; }
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      font-size: 0.9rem;
+      color: #4d3d5f;
+      z-index: 20;
+      animation: fadeIn 2s;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- летающие частицы -->
+  <div id="particles"></div>
+  <script>
+    (function createParticles() {
+      const container = document.getElementById('particles');
+      for (let i = 0; i < 24; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        const size = Math.random() * 8 + 3;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = (Math.random() * 25 + 15) + 's';
+        particle.style.background = `rgba(${170 + Math.random()*50}, ${100 + Math.random()*60}, 255, ${0.2+Math.random()*0.3})`;
+        container.appendChild(particle);
+      }
+    })();
+  </script>
+
+  <!-- карточка биографии -->
+  <div class="bio-card">
+    <div class="glow-orbit"></div>
+
+    <div class="profile-row">
+      <div class="avatar-pulse">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='a'%3E%3Cstop offset='0%25' stop-color='%23b380ff'/%3E%3Cstop offset='100%25' stop-color='%23330099'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='50' fill='url(%23a)'/%3E%3Cpath d='M30 40 L70 40 L60 70 L40 70 Z' fill='%23ffffff10' stroke='%23ddbbff' stroke-width='2' /%3E%3Ctext x='25' y='70' font-family='monospace' font-size='22' fill='%23ffffff80' font-weight='bold'%3EK1LENTX%3C/text%3E%3C/svg%3E"
+             alt="K1lentx profile">
+      </div>
+      <div class="name-badge">
+        <h1>K1LENTX</h1>
+        <div class="badge-list">
+          <span class="badge">#китамин</span>
+          <span class="badge">dark trap</span>
+          <span class="badge">RUS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- обновлённая статистика: 12K+ просмотров, 1K+ слушателей, 5 релизов -->
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">12K+</div>
+        <div class="stat-label">просмотров</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1K+</div>
+        <div class="stat-label">слушателей</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5</div>
+        <div class="stat-label">релизов</div>
+      </div>
+    </div>
+
+    <!-- биография -->
+    <div class="bio-text">
+      K1lentx — российский автор и продюсер, чей звук балансирует на грани мрачного трапа и цифровой эстетики. <br>
+      Его треки — это метаморфозы реальности: от индустриальных ловушек до мелодичного гипноза.Путь начал в 2022 году но стал чуть известен только сейчас.    </div>
+
+    <!-- кнопка на YouTube -->
+    <a href="https://youtube.com/@Kilentx" class="youtube-btn" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" width="32" height="32">
+        <path d="M23.498 6.186a2.996 2.996 0 0 0-2.11-2.114C19.504 3.5 12 3.5 12 3.5s-7.504 0-9.388.572A2.996 2.996 0 0 0 .502 6.186 31.327 31.327 0 0 0 0 12a31.327 31.327 0 0 0 .502 5.814 2.996 2.996 0 0 0 2.11 2.114c1.884.572 9.388.572 9.388.572s7.504 0 9.388-.572a2.996 2.996 0 0 0 2.11-2.114c.326-1.885.498-3.86.498-5.814a31.327 31.327 0 0 0-.498-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+      </svg>
+      СЛУШАТЬ ТРЕКИ НА YOUTUBE
+    </a>
+
+    <!-- свежий сниппет: КИТАМИН -->
+    <div class="latest">
+      <span>
+        ✦ свежий сниппет:
+        <span class="snippet-name">«КИТАМИН»</span>
+      </span>
+      <a href="https://youtube.com/@Kilentx" target="_blank">слушать →</a>
+    </div>
+
+    <!-- футер -->
+    <div style="margin-top: 30px; font-size: 0.85rem; color: #6f5a89; display: flex; gap: 20px;">
+      <span>© K1lentx 2025</span>
+      <span>#китамин wave</span>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    ✦ 霓虹黑暗 ✦  китамин дозировка ✦
+  </div>
+
+  <!-- анимация счёта (под новые цифры) -->
+  <script>
+    (function animateNumbers() {
+      const statNums = document.querySelectorAll('.stat-num');
+      const targets = ['12K+', '1K+', '5'];
+      statNums.forEach((el, index) => {
+        if (index === 0) { // 12K+
+          el.innerText = '0K+';
+          let start = 0;
+          const end = 12;
+          const duration = 1500;
+          const stepTime = 20;
+          const steps = duration / stepTime;
+          let step = 0;
+          const interval = setInterval(() => {
+            step++;
+            const progress = Math.min(step / steps, 1);
+            const current = Math.floor(progress * end);
+            el.innerText = current + 'K+';
+            if (progress >= 1) clearInterval(interval);
+          }, stepTime);
+        } else if (index === 1) { // 1K+
+          el.innerText = '0K+';
+          let start = 0;
+          const end = 1;
+          const duration = 1400;
+          const stepTime = 20;
+          const steps = duration / stepTime;
+          let step = 0;
+          const interval = setInterval(() => {
+            step++;
+            const progress = Math.min(step / steps, 1);
+            const current = progress * end;
+            if (current >= 0.95) {
+              el.innerText = '1K+';
+              clearInterval(interval);
+            } else {
+              el.innerText = '0K+';
+            }
+          }, stepTime);
+        } else if (index === 2) { // 5
+          el.innerText = '0';
+          let start = 0;
+          const end = 5;
+          const duration = 1000;
+          const stepTime = 30;
+          const steps = duration / stepTime;
+          let step = 0;
+          const interval = setInterval(() => {
+            step++;
+            const progress = Math.min(step / steps, 1);
+            const current = Math.floor(progress * end);
+            el.innerText = current;
+            if (progress >= 1) clearInterval(interval);
+          }, stepTime);
+        }
+      });
+    })();
+  </script>
+  <style>
+    iframe, .floating-banner, [id*="banner"] { display: none !important; }
+  </style>
+</body>
+</html>
